@@ -10,8 +10,43 @@
 <meta property="og:title" content="Mário Augusto Pachelli · Suporte técnico e desenvolvimento web">
 <meta property="og:description" content="Suporte técnico, integrações, automação e sites. Fundador da PachBann, em Sorocaba, SP.">
 <meta property="og:url" content="https://mario.pachbann.com.br/">
-<meta property="og:image" content="https://mario.pachbann.com.br/assets/img/foto.jpg">
+<meta property="og:image" content="https://mario.pachbann.com.br/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mário Augusto Pachelli: suporte técnico, integrações e desenvolvimento web">
 <meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Mário Augusto Pachelli">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Dados para o Google entender que esta é a página de uma pessoa (ajuda na busca pelo nome) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://mario.pachbann.com.br/",
+  "inLanguage": "pt-BR",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Mário Augusto Pachelli",
+    "alternateName": "Mário Augusto Pachelli de Gois",
+    "url": "https://mario.pachbann.com.br/",
+    "image": "https://mario.pachbann.com.br/assets/img/foto.jpg",
+    "jobTitle": "Suporte técnico e desenvolvimento web",
+    "description": "Suporte técnico, integrações, automação com IA e desenvolvimento web. Fundador da PachBann e estudante de Análise e Desenvolvimento de Sistemas.",
+    "email": "mailto:dpachelligois@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Sorocaba", "addressRegion": "SP", "addressCountry": "BR" },
+    "worksFor": [
+      { "@type": "Organization", "name": "PachBann", "url": "https://pachbann.com.br/" },
+      { "@type": "Organization", "name": "URBES Trânsito e Transportes" }
+    ],
+    "knowsAbout": ["Suporte técnico", "APIs REST", "Webhooks", "Automação com Python", "Desenvolvimento web", "Inteligência artificial"],
+    "sameAs": [
+      "https://www.linkedin.com/in/mario-augusto-pachelli-5878982b6",
+      "https://github.com/thesukinho291",
+      "https://www.instagram.com/eumaario"
+    ]
+  }
+}
+</script>
 <link rel="canonical" href="https://mario.pachbann.com.br/">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -22,9 +57,8 @@
   // Se o script principal não rodar, mostra tudo sem animação em vez de deixar partes escondidas
   setTimeout(function () { if (!window.portfolioPronto) document.documentElement.classList.remove('js'); }, 2500);
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+<!-- Fontes no próprio site: a do nome em destaque já começa a baixar junto com a página -->
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -94,7 +128,8 @@
       <p class="intro">Sou <b>fundador da PachBann</b>, onde desenvolvo sites e atendo clientes do primeiro contato ao pós-entrega, e cuido dos dados da frota na <b>URBES</b>. Curso Análise e Desenvolvimento de Sistemas.</p>
       <div class="btns">
         <a class="btn btn-gold" href="#contato">Falar comigo</a>
-        <a class="btn" href="#projetos">Ver projetos</a>
+        <a class="btn" href="assets/cv/Curriculo-Mario-Pachelli.pdf" download type="application/pdf">Baixar currículo</a>
+        <a class="btn btn-ghost" href="#projetos">Ver projetos</a>
         <a class="btn btn-ghost" href="https://github.com/thesukinho291" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/mario-augusto-pachelli-5878982b6" target="_blank" rel="noopener">LinkedIn</a>
       </div>
@@ -316,6 +351,7 @@
     <div class="clinks" id="links">
       <a class="clink" href="https://wa.me/5515997984583" target="_blank" rel="noopener"><small>WhatsApp</small><strong>(15) 99798-4583</strong><span class="go">Abrir conversa</span></a>
       <a class="clink" href="mailto:dpachelligois@gmail.com"><small>E-mail</small><strong>dpachelligois@gmail.com</strong><span class="go">Enviar e-mail</span></a>
+      <a class="clink" href="assets/cv/Curriculo-Mario-Pachelli.pdf" download type="application/pdf"><small>Currículo</small><strong>PDF, 2 páginas</strong><span class="go">Baixar</span></a>
       <a class="clink" href="https://www.linkedin.com/in/mario-augusto-pachelli-5878982b6" target="_blank" rel="noopener"><small>LinkedIn</small><strong>mario-augusto-pachelli</strong><span class="go">Ver perfil</span></a>
       <a class="clink" href="https://github.com/thesukinho291" target="_blank" rel="noopener"><small>GitHub</small><strong>thesukinho291</strong><span class="go">Ver repositórios</span></a>
       <a class="clink" href="https://www.instagram.com/eumaario" target="_blank" rel="noopener"><small>Instagram</small><strong>@eumaario</strong><span class="go">Seguir</span></a>
@@ -342,5 +378,8 @@
 <!-- Transição do botão D4C (vídeo com Valentine, a bandeira e a voz). Vem antes do main.js, que a usa. -->
 <script src="assets/d4c/transition.js" defer></script>
 <script src="assets/js/main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+<!-- Vercel Web Analytics: conta as visitas sem cookies e sem guardar dados pessoais.
+     Só responde depois de ligado no painel da Vercel (aba Analytics do projeto). -->
+<script src="/_vercel/insights/script.js" defer></script>
 </body>
 </html>

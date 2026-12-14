@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Página não encontrada · Mário Augusto Pachelli</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#10201b">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+  // Usa o mesmo tema que a pessoa escolheu no site
+  try { var t = localStorage.getItem('tema'); if (t === 'paralelo' || t === 'noite') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+<style>
+  /* Página de erro: mesmo visual do site, uma coluna só */
+  .perdido { min-height: 100svh; display: grid; align-content: center; padding: var(--f7) 0; }
+  .perdido .num {
+    margin: 0;
+    font-family: var(--sans);
+    font-stretch: 125%;
+    font-weight: 900;
+    font-size: clamp(110px, 26vw, 233px);
+    line-height: .84;
+    letter-spacing: -.02em;
+    color: var(--gold-ink);
+  }
+  .perdido h1 {
+    margin: var(--f4) 0 var(--f3);
+    font-stretch: 72%;
+    font-weight: 800;
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: .95;
+    color: var(--ink);
+  }
+  .perdido p { max-width: 34em; margin: 0 0 var(--f5); font-family: var(--serif); font-size: 19px; color: var(--soft); }
+  .perdido .steel { width: 34px; height: 34px; vertical-align: -8px; margin-right: 6px; }
+</style>
+</head>
+<body>
+<div class="aurea" aria-hidden="true">
+  <svg class="paisagem" viewBox="0 0 1618.034 1000" preserveAspectRatio="xMidYMid slice">
+    <path class="grade" d="M0 0H1618.034V1000H0ZM1000 0V1000M1000 618.034H1618.034M1236.068 618.034V1000M1000 763.932H1236.068M1145.898 618.034V763.932M1145.898 708.204H1236.068M1180.340 708.204V763.932M1145.898 729.490H1180.340M1167.184 708.204V729.490M1167.184 721.360H1180.340"/>
+    <path class="espiral" pathLength="1" d="M0 1000A1000 1000 0 0 1 1000 0A618.034 618.034 0 0 1 1618.034 618.034A381.966 381.966 0 0 1 1236.068 1000A236.068 236.068 0 0 1 1000 763.932A145.898 145.898 0 0 1 1145.898 618.034A90.170 90.170 0 0 1 1236.068 708.204A55.728 55.728 0 0 1 1180.340 763.932A34.442 34.442 0 0 1 1145.898 729.490A21.286 21.286 0 0 1 1167.184 708.204A13.156 13.156 0 0 1 1180.340 721.360"/>
+  </svg>
+  <svg class="retrato" viewBox="0 0 1000 1618.034" preserveAspectRatio="xMidYMid slice">
+    <g transform="translate(1000 0) rotate(90)">
+      <path class="grade" d="M0 0H1618.034V1000H0ZM1000 0V1000M1000 618.034H1618.034M1236.068 618.034V1000M1000 763.932H1236.068M1145.898 618.034V763.932M1145.898 708.204H1236.068M1180.340 708.204V763.932M1145.898 729.490H1180.340M1167.184 708.204V729.490M1167.184 721.360H1180.340"/>
+      <path class="espiral" pathLength="1" d="M0 1000A1000 1000 0 0 1 1000 0A618.034 618.034 0 0 1 1618.034 618.034A381.966 381.966 0 0 1 1236.068 1000A236.068 236.068 0 0 1 1000 763.932A145.898 145.898 0 0 1 1145.898 618.034A90.170 90.170 0 0 1 1236.068 708.204A55.728 55.728 0 0 1 1180.340 763.932A34.442 34.442 0 0 1 1145.898 729.490A21.286 21.286 0 0 1 1167.184 708.204A13.156 13.156 0 0 1 1180.340 721.360"/>
+    </g>
+  </svg>
+</div>
+
+<main class="perdido">
+  <div class="wrap">
+    <p class="num" aria-hidden="true">404</p>
+    <h1>Esta página saiu da corrida</h1>
+    <p>O endereço que você abriu não existe ou mudou de lugar. O portfólio inteiro está na página inicial.</p>
+    <a class="btn btn-gold" href="/"><img class="steel" src="/assets/jojo/bola-p.webp" alt="" width="34" height="34">Voltar ao início</a>
+  </div>
+</main>
+</body>
+</html>
