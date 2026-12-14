@@ -537,7 +537,7 @@ h2 {
   to { clip-path: inset(-30% -2% -30% 0); transform: none; }
 }
 
-/* ゴゴゴ (menacing-go.svg, seu asset) — aparece ao passar o mouse ou tocar no nome.
+/* ゴゴゴ (menacing-go.svg): aparece ao passar o mouse ou tocar no nome.
    O tremor já vem animado dentro do próprio SVG. */
 .gogo {
   position: absolute;
@@ -674,7 +674,7 @@ h2 {
 }
 .facts dd { margin: 10px 0 0; font-size: 15px; line-height: 1.38; color: var(--mute); }
 
-/* Ficha do Stand 「Take On Me」: seus SVGs, um por tema.
+/* Ficha do Stand 「Take On Me」: um SVG por tema.
    No computador ela fica parada ao lado do texto enquanto a pessoa lê. */
 .stand {
   position: sticky;
