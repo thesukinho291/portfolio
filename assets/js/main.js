@@ -16,8 +16,9 @@ const root = document.documentElement;
 
 /* =========================================================
    Tema: D4C atravessa para o "mundo paralelo" (ciano e roxo)
-   Como no anime, a bandeira dos EUA passa pela tela e,
-   quando ela cobre tudo, a realidade já é outra.
+   A animação é o vídeo em assets/d4c (Valentine, "DOJYAAAAN!"
+   e a bandeira). O tema troca aos 1,8 s, quando a bandeira
+   cobre a tela, e o efeito acaba aos 2,7 s.
    ========================================================= */
 const d4c = $('#d4c');
 const metaTheme = $('meta[name="theme-color"]');
@@ -34,113 +35,26 @@ function setTheme(t) {
   document.dispatchEvent(new Event('tema'));
 }
 
-/* Estrela de 5 pontas: o raio de dentro é 0,382 do de fora (1/φ², a proporção áurea de novo) */
-function estrela(g, cx, cy, r) {
-  g.beginPath();
-  for (let i = 0; i < 10; i++) {
-    const a = -Math.PI / 2 + i * Math.PI / 5;
-    const rr = i % 2 ? r * 0.382 : r;
-    g.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
-  }
-  g.closePath();
-  g.fill();
+/* O vídeo só é baixado quando a pessoa chega perto do botão (mouse em cima,
+   foco pelo teclado ou o toque no celular), para não pesar a página para quem não clica.
+   Se o script da transição não carregar, o botão troca o tema direto.
+   Com "menos movimento" ligado no sistema, a própria transição troca sem vídeo. */
+const efeito = window.D4CTransition ? window.D4CTransition.create() : null;
+let travessia = null;   // a animação em curso (uma Promise), ou null
+if (efeito) {
+  const prepara = () => efeito.prepare();
+  d4c.addEventListener('pointerenter', prepara);
+  d4c.addEventListener('pointerdown', prepara);
+  d4c.addEventListener('focus', prepara);
 }
-/* A bandeira com as medidas oficiais (altura 1 : largura 1,9, 13 listras, 50 estrelas) */
-function desenhaBandeira(w, h) {
-  const c = document.createElement('canvas');
-  c.width = w; c.height = h;
-  const g = c.getContext('2d');
-  const listra = h / 13;
-  for (let i = 0; i < 13; i++) {
-    g.fillStyle = i % 2 ? '#f6f2ea' : '#b22234';
-    g.fillRect(0, Math.floor(i * listra), w, Math.ceil(listra) + 1);
-  }
-  g.fillStyle = '#3c3b6e';
-  g.fillRect(0, 0, h * 0.76, listra * 7);
-  g.fillStyle = '#f6f2ea';
-  for (let fila = 0; fila < 9; fila++) {
-    const n = fila % 2 ? 5 : 6;
-    for (let j = 0; j < n; j++) {
-      estrela(g, h * 0.063 * (fila % 2 ? 2 * j + 2 : 2 * j + 1), h * 0.054 * (fila + 1), h * 0.0308);
-    }
-  }
-  return c;
-}
-
-/* A bandeira entra pela direita (do lado do botão), para no meio tremulando
-   enquanto a realidade muda por trás dela, e sai pela esquerda. */
-function bandeira(trocar) {
-  return new Promise(resolve => {
-    const dpr = Math.min(devicePixelRatio || 1, 1.5);
-    const vw = innerWidth, vh = innerHeight;
-    const H = Math.max(vh * 1.18, (vw * 1.3) / 1.9);
-    const W = H * 1.9;
-    const cv = document.createElement('canvas');
-    cv.className = 'bandeira';
-    cv.setAttribute('aria-hidden', 'true');
-    cv.width = Math.round(vw * dpr);
-    cv.height = Math.round(vh * dpr);
-    document.body.appendChild(cv);
-    const g = cv.getContext('2d');
-    g.scale(dpr, dpr);
-    const tex = desenhaBandeira(Math.round(W * dpr), Math.round(H * dpr));
-    const mastro = g.createLinearGradient(0, 0, 14, 0);
-    mastro.addColorStop(0, '#5b4318'); mastro.addColorStop(.45, '#f0d699'); mastro.addColorStop(1, '#5b4318');
-
-    const inicio = vw + 30, fim = -W - 30, percurso = inicio - fim;
-    // Na pausa do meio, a borda do mastro encosta na esquerda da tela:
-    // a bandeira cobre tudo e o azul com as estrelas fica à vista até no celular.
-    const pausa = inicio / percurso;
-    const deriva = Math.min(0.035, (W - vw) / percurso * 0.8);
-    const D = 2100;
-    const easeOut = t => 1 - Math.pow(1 - t, 3);
-    const easeIn = t => t * t * t;
-    const pos = p => {
-      if (p < 0.38) return pausa * easeOut(p / 0.38);
-      if (p < 0.62) return pausa + deriva * (p - 0.38) / 0.24;
-      const a = pausa + deriva;
-      return a + (1 - a) * easeIn((p - 0.62) / 0.38);
-    };
-    const S = 6;                 // largura de cada faixa vertical (px)
-    const A = H * 0.035;         // altura das ondas
-    const top = (vh - H) / 2;
-    const t0 = performance.now();
-    let trocou = false;
-
-    function quadro(now) {
-      const p = Math.min(1, (now - t0) / D);
-      const left = inicio - pos(p) * percurso;
-      const tempo = now / 1000;
-      g.clearRect(0, 0, vw, vh);
-      for (let x = 0; x < W; x += S) {
-        const dx = left + x;
-        if (dx > vw || dx + S < 0) continue;
-        const k = x / W;                       // 0 no mastro, 1 na ponta solta
-        const fase = k * 10 - tempo * 7.5;
-        const amp = A * (0.2 + k);
-        const dy = Math.sin(fase) * amp;
-        g.drawImage(tex, x * dpr, 0, S * dpr, H * dpr, dx, top + dy, S + 0.7, H);
-        const luz = Math.cos(fase) * (0.12 + k * 0.6);
-        g.fillStyle = luz > 0 ? `rgba(255,255,255,${(luz * 0.2).toFixed(3)})` : `rgba(0,0,20,${(-luz * 0.36).toFixed(3)})`;
-        g.fillRect(dx, top + dy, S + 0.7, H);
-      }
-      if (left - 14 < vw) { g.fillStyle = mastro; g.save(); g.translate(left - 14, 0); g.fillRect(0, 0, 14, vh); g.restore(); }
-      if (!trocou && p >= 0.5) { trocou = true; trocar(); }
-      if (p < 1) requestAnimationFrame(quadro);
-      else { cv.remove(); if (!trocou) trocar(); resolve(); }
-    }
-    requestAnimationFrame(quadro);
-  });
-}
-
-let atravessando = false;
 d4c.addEventListener('click', () => {
-  if (atravessando) return;
+  if (travessia) return;
   const next = root.dataset.theme === 'paralelo' ? 'noite' : 'paralelo';
-  if (reduce) return setTheme(next);
-  atravessando = true;
+  if (!efeito) return setTheme(next);
   d4c.setAttribute('aria-busy', 'true');
-  bandeira(() => setTheme(next)).then(() => { atravessando = false; d4c.removeAttribute('aria-busy'); });
+  travessia = efeito.play(() => setTheme(next))
+    .catch(() => { if (root.dataset.theme !== next) setTheme(next); })
+    .finally(() => { travessia = null; d4c.removeAttribute('aria-busy'); });
 });
 syncThemeUI();
 
@@ -273,10 +187,10 @@ new IntersectionObserver(([e]) => {
   standNaTela = e.isIntersecting;
   if (standNaTela) tocaFicha();
 }, { threshold: 0.3 }).observe(stand);
-// Na troca de tema a ficha some atrás da bandeira e volta, animada, quando a bandeira já passou por ela
+// Na troca de tema a ficha some atrás da bandeira e volta, animada, quando a transição termina
 document.addEventListener('tema', () => {
   stand.classList.remove('visto');
-  if (standNaTela) setTimeout(tocaFicha, atravessando ? 450 : 0);
+  (travessia || Promise.resolve()).then(() => { if (standNaTela) tocaFicha(); });
 });
 
 /* =========================================================

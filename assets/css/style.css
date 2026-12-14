@@ -936,16 +936,6 @@ a.clink:hover .go, .clink .go:hover { background: var(--gold); border-color: var
   .tbc { justify-self: start; }
 }
 
-/* ---------- Troca de realidade (D4C): a bandeira desenhada no canvas ---------- */
-.bandeira {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 100;
-  cursor: progress;
-}
-
 /* ---------- Movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
