@@ -1,0 +1,31 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 166 174">
+  <title>ゴ</title>
+  <defs>
+    <linearGradient id="ink" x1=".32" y1="0" x2=".55" y2="1">
+      <stop stop-color="#ff8be2"/><stop offset=".43" stop-color="#df4ebd"/><stop offset=".78" stop-color="#a247ca"/><stop offset="1" stop-color="#6431aa"/>
+    </linearGradient>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="2" cy="2" r=".78" fill="#381445" opacity=".6"/></pattern>
+    <path id="go" d="M11 41L115 24 103 136 68 144 69 132 14 144 9 111 75 105 82 63 17 77Z M85 12L100 7 109 20 94 23Z M109 8L123 5 134 17 117 20Z"/>
+    <g id="layer" stroke-linejoin="round">
+      <use xlink:href="#go" transform="translate(7 5)"/>
+      <use xlink:href="#go"/>
+    </g>
+<g id="glyph">
+  <use xlink:href="#layer" stroke="#fff7df" stroke-width="9" fill="#fff7df"/>
+  <use xlink:href="#layer" stroke="#1b1026" stroke-width="4.9" fill="#1b1026"/>
+  <use xlink:href="#go" fill="url(#ink)"/>
+  <use xlink:href="#go" fill="url(#dots)"/>
+  <path fill="#ffe1f8" d="M15 44L108 28 19 49 18 64ZM14 114L68 109 18 118 18 128ZM89 14L99 10 93 15ZM114 10L122 8 119 11Z"/>
+  <path fill="#381743" d="M101 51L99 132 75 138 95 128ZM26 138L71 124 70 129Z"/>
+</g></defs>
+<style>
+  .rumble {animation: rumble .36s steps(2,end) infinite; transform-origin:75px 79px}
+  @keyframes rumble {
+   0%,100%{transform:translate(-1px,1px) rotate(-1deg)}
+   33%{transform:translate(2px,-2px) rotate(1.2deg)}
+   66%{transform:translate(-2px,-1px) rotate(-.25deg)}
+  }
+  @media(prefers-reduced-motion:reduce){.rumble{animation:none}}
+</style>
+<g transform="translate(83 87) rotate(0) scale(1) translate(-75 -79)"><g class="rumble" style="animation-delay:-0.000s"><use xlink:href="#glyph"/></g></g>
+</svg>

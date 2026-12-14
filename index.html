@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mário Augusto Pachelli · Suporte técnico e desenvolvimento web</title>
+<meta name="description" content="Portfólio de Mário Augusto Pachelli, de Sorocaba, SP: suporte técnico, integrações, automação com IA e desenvolvimento web. Fundador da PachBann, auxiliar administrativo em análise de dados na URBES e estudante de Análise e Desenvolvimento de Sistemas.">
+<meta name="theme-color" content="#10201b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mário Augusto Pachelli · Suporte técnico e desenvolvimento web">
+<meta property="og:description" content="Suporte técnico, integrações, automação e sites. Fundador da PachBann, em Sorocaba, SP.">
+<meta property="og:url" content="https://mario.pachbann.com.br/">
+<meta property="og:image" content="https://mario.pachbann.com.br/assets/img/foto.jpg">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://mario.pachbann.com.br/">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+  // Aplica o tema salvo antes de pintar a página (evita piscar)
+  try { var t = localStorage.getItem('tema'); if (t === 'paralelo' || t === 'noite') document.documentElement.dataset.theme = t; } catch (e) {}
+  document.documentElement.classList.add('js');
+  // Se o script principal não rodar, mostra tudo sem animação em vez de deixar partes escondidas
+  setTimeout(function () { if (!window.portfolioPronto) document.documentElement.classList.remove('js'); }, 2500);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Fundo: retângulo de ouro (1 : 1,618) dividido em quadrados, com a espiral áurea.
+     Na tela deitada usa a versão horizontal; no celular em pé, a mesma figura girada. -->
+<div class="aurea" aria-hidden="true">
+  <svg class="paisagem" viewBox="0 0 1618.034 1000" preserveAspectRatio="xMidYMid slice">
+    <path class="grade" d="M0 0H1618.034V1000H0ZM1000 0V1000M1000 618.034H1618.034M1236.068 618.034V1000M1000 763.932H1236.068M1145.898 618.034V763.932M1145.898 708.204H1236.068M1180.340 708.204V763.932M1145.898 729.490H1180.340M1167.184 708.204V729.490M1167.184 721.360H1180.340"/>
+    <path class="espiral" pathLength="1" d="M0 1000A1000 1000 0 0 1 1000 0A618.034 618.034 0 0 1 1618.034 618.034A381.966 381.966 0 0 1 1236.068 1000A236.068 236.068 0 0 1 1000 763.932A145.898 145.898 0 0 1 1145.898 618.034A90.170 90.170 0 0 1 1236.068 708.204A55.728 55.728 0 0 1 1180.340 763.932A34.442 34.442 0 0 1 1145.898 729.490A21.286 21.286 0 0 1 1167.184 708.204A13.156 13.156 0 0 1 1180.340 721.360"/>
+  </svg>
+  <svg class="retrato" viewBox="0 0 1000 1618.034" preserveAspectRatio="xMidYMid slice">
+    <g transform="translate(1000 0) rotate(90)">
+      <path class="grade" d="M0 0H1618.034V1000H0ZM1000 0V1000M1000 618.034H1618.034M1236.068 618.034V1000M1000 763.932H1236.068M1145.898 618.034V763.932M1145.898 708.204H1236.068M1180.340 708.204V763.932M1145.898 729.490H1180.340M1167.184 708.204V729.490M1167.184 721.360H1180.340"/>
+      <path class="espiral" pathLength="1" d="M0 1000A1000 1000 0 0 1 1000 0A618.034 618.034 0 0 1 1618.034 618.034A381.966 381.966 0 0 1 1236.068 1000A236.068 236.068 0 0 1 1000 763.932A145.898 145.898 0 0 1 1145.898 618.034A90.170 90.170 0 0 1 1236.068 708.204A55.728 55.728 0 0 1 1180.340 763.932A34.442 34.442 0 0 1 1145.898 729.490A21.286 21.286 0 0 1 1167.184 708.204A13.156 13.156 0 0 1 1180.340 721.360"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============ Topo ============ -->
+<header class="top">
+  <a class="brand" href="#inicio" aria-label="Mário Pachelli, voltar ao início">
+    <img class="steel" src="assets/jojo/bola-p.webp" alt="" width="30" height="30">
+    <span>Mário Pachelli</span>
+  </a>
+  <div class="top-actions">
+    <button class="d4c" id="d4c" type="button" aria-label="D4C: atravessar para o mundo paralelo, nas cores do D4C" title="D4C: atravessar para o mundo paralelo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3"/><path d="M5 4h13l-2.5 4L18 12H5"/><path d="M5 8h10.6" class="faixa"/></svg>
+      <span>D4C</span>
+    </button>
+    <a class="btn btn-gold btn-sm" href="https://wa.me/5515997984583" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="rota">Menu</button>
+  </div>
+  <div class="progress" aria-hidden="true"><span class="progress-fill"></span><span class="progress-ball"></span></div>
+</header>
+
+<!-- ============ Trilha da corrida (navegação) ============ -->
+<nav class="rail" id="rota" aria-label="Seções do site">
+  <div class="rail-track">
+    <ol>
+      <li><a href="#inicio"><span class="dot"></span><b>Início</b><i>San Diego, largada</i></a></li>
+      <li><a href="#sobre"><span class="dot"></span><b>Sobre</b><i>Deserto do Arizona</i></a></li>
+      <li><a href="#experiencia"><span class="dot"></span><b>Experiência</b><i>Montanhas Rochosas</i></a></li>
+      <li><a href="#projetos"><span class="dot"></span><b>Projetos</b><i>Lago Michigan</i></a></li>
+      <li><a href="#formacao"><span class="dot"></span><b>Formação</b><i>Filadélfia</i></a></li>
+      <li><a href="#contato"><span class="dot"></span><b>Contato</b><i>Nova York, chegada</i></a></li>
+    </ol>
+    <!-- A bola rola de verdade: cada trecho de rolagem mostra um quadro do giro do seu modelo -->
+    <span class="rail-ball" aria-hidden="true"><span class="giro"></span></span>
+  </div>
+</nav>
+
+<main id="conteudo">
+
+<!-- ============ Início ============ -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="status"><span class="live" aria-hidden="true"></span>Disponível para vagas de suporte e desenvolvimento</p>
+      <h1 class="poster" id="nome">
+        <span class="fit l1" data-max="210">Mário</span>
+        <span class="fit l2" data-max="128">Augusto Pachelli</span>
+        <span class="gogo" aria-hidden="true"><img src="assets/jojo/menacing-go.svg" alt=""><img src="assets/jojo/menacing-go.svg" alt=""><img src="assets/jojo/menacing-go.svg" alt=""></span>
+      </h1>
+      <p class="tagline">Suporte técnico, integrações e desenvolvimento web.</p>
+      <p class="intro">Sou <b>fundador da PachBann</b>, onde desenvolvo sites e atendo clientes do primeiro contato ao pós-entrega, e cuido dos dados da frota na <b>URBES</b>. Curso Análise e Desenvolvimento de Sistemas.</p>
+      <div class="btns">
+        <a class="btn btn-gold" href="#contato">Falar comigo</a>
+        <a class="btn" href="#projetos">Ver projetos</a>
+        <a class="btn btn-ghost" href="https://github.com/thesukinho291" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/mario-augusto-pachelli-5878982b6" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <figure class="entrant">
+      <img src="assets/img/foto.jpg" alt="Mário sorrindo, de beca preta com faixa vermelha e capelo" width="741" height="900">
+      <div class="bib" aria-hidden="true"><small>SBR 1890</small><strong>291</strong></div>
+      <figcaption>Sorocaba, SP. Remoto ou híbrido.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ Sobre ============ -->
+<section class="sobre" id="sobre">
+  <div class="wrap sobre-grid">
+    <div class="prose">
+      <h2>Sobre mim</h2>
+      <p class="lead">Gosto de resolver problemas e de explicar tecnologia de forma simples para quem não é da área.</p>
+      <p>Na PachBann, atendo os clientes do primeiro contato ao suporte pós-entrega: levanto o que precisam, explico as soluções em linguagem simples e organizo demandas e correções no Trello. Também desenvolvo os sites e sistemas, com publicação na Vercel e versionamento no GitHub.</p>
+      <p>Na URBES, controlo a operação diária de uma frota de 36 veículos, investigo inconsistências em planilhas e criei uma automação em Python que lê PDFs escaneados e preenche os dados sozinha.</p>
+      <p>Tenho base em integrações, APIs REST, webhooks e automação, e programo com apoio de IA (Claude Code e OpenAI Codex). Fora do código, sou fã de JoJo, principalmente da parte 7. É de lá que vem a corrida que você está percorrendo nesta página.</p>
+      <dl class="facts">
+        <div><dt>36</dt><dd>veículos com dados diários sob meu controle</dd></div>
+        <div><dt>5</dt><dd>clientes atendidos pela PachBann</dd></div>
+        <div><dt>2027</dt><dd>previsão de formatura em ADS</dd></div>
+      </dl>
+    </div>
+
+    <aside class="stand" aria-labelledby="stand-nome">
+      <h3 class="sr-only" id="stand-nome">Stand de Mário Pachelli: 「Take On Me」</h3>
+      <!-- Ficha do Stand (seus SVGs em assets/stand): uma versão para cada tema, e o CSS mostra a do tema atual.
+           As notas e a habilidade estão desenhadas dentro do SVG; o texto alternativo repete tudo para leitores de tela.
+           Para mudar uma nota, edite os dois SVGs e o "alt" abaixo. -->
+      <img class="ficha ficha-noite" src="assets/stand/take-on-me.svg" width="640" height="988" loading="lazy" alt="Ficha do Stand Take On Me. Poder B, Velocidade A, Alcance B, Persistência A, Precisão B e Potencial A. Habilidade Vista Explodida: o Stand projeta o sistema em 3D. Mário segue cada comando até a falha, reescreve o código e testa a correção sem alterar o sistema original.">
+      <img class="ficha ficha-paralelo" src="assets/stand/take-on-me-d4c.svg" width="640" height="988" loading="lazy" alt="Ficha do Stand Take On Me. Poder B, Velocidade A, Alcance B, Persistência A, Precisão B e Potencial A. Habilidade Vista Explodida: o Stand projeta o sistema em 3D. Mário segue cada comando até a falha, reescreve o código e testa a correção sem alterar o sistema original.">
+    </aside>
+  </div>
+</section>
+
+<!-- ============ Experiência ============ -->
+<section class="experiencia" id="experiencia">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Experiência</h2>
+      <p>Contada em atos, como a evolução do Tusk: cada fase destrava a próxima.</p>
+    </div>
+    <ol class="acts" id="jobs">
+      <li class="act">
+        <div class="act-n"><small>Act</small><strong>1</strong></div>
+        <article>
+          <h3>URBES</h3>
+          <p class="role">Auxiliar Administrativo (Análise de Dados)</p>
+          <p class="when">URBES Trânsito e Transportes, Sorocaba, SP. Desde set. 2025.</p>
+          <ul>
+            <li>Controlo a operação diária de uma frota de 36 veículos em dois turnos, conferindo as ordens de serviço e analisando os dados no Excel.</li>
+            <li>Investigo e corrijo erros em planilhas, como totais divergentes causados por cadastros inconsistentes.</li>
+            <li>Converto relatórios em PDF para Excel e consolido os dados mensais no sistema de controle.</li>
+            <li>Criei uma automação em Python com a API do Gemini que lê os PDFs escaneados das ordens de serviço e preenche a planilha sozinha.</li>
+            <li>Montei um dashboard interativo em Excel para acompanhar a operação.</li>
+          </ul>
+        </article>
+      </li>
+      <li class="act">
+        <div class="act-n"><small>Act</small><strong>2</strong></div>
+        <article>
+          <h3>PachBann</h3>
+          <p class="role">Fundador e Desenvolvedor</p>
+          <p class="when">Sorocaba, SP, remoto. Desde abr. 2026.</p>
+          <ul>
+            <li>Faço o atendimento do primeiro contato ao pós-entrega: levanto necessidades, explico soluções em linguagem simples e organizo demandas e correções no Trello.</li>
+            <li>Desenvolvo sites e sistemas web para clientes como a Fort Alimentos e o gabinete do vereador Toninho Corredor, com publicação na Vercel e versionamento no GitHub.</li>
+            <li>Crio automações e integrações entre ferramentas, usando IA para acelerar o desenvolvimento.</li>
+            <li>Já atendi 5 clientes e cuido da prospecção de empresas locais e do Instagram @pachbann_.</li>
+          </ul>
+        </article>
+      </li>
+      <li class="act aberto">
+        <div class="act-n"><small>Act</small><strong>3</strong></div>
+        <article>
+          <h3>O próximo ato</h3>
+          <p class="txt">Procuro uma vaga de suporte técnico ou desenvolvimento em empresa de software, onde eu possa seguir evoluindo e entregar desde o primeiro mês.</p>
+          <a class="btn btn-gold" href="#contato">Falar comigo</a>
+        </article>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ Projetos ============ -->
+<section class="projetos" id="projetos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Projetos</h2>
+      <p>Sites no ar, automações em uso e experimentos que viraram ferramenta.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filtrar projetos por área"></div>
+    <!-- data-c = área do projeto, usada pelos filtros: web, dados, visao ou infra -->
+    <div class="plist" id="proj" aria-live="polite">
+      <article class="prow" data-c="web">
+        <div><h3>Fort Alimentos</h3><span class="k">Cliente da PachBann</span></div>
+        <p>Catálogo de produtos com busca, filtros, carrinho, login por CNPJ e pedido pelo WhatsApp, mais painel administrativo com login, cadastro de produtos, upload de imagens e relatórios de visitas exportáveis para Excel.</p>
+        <div>
+          <div class="tags"><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Supabase</span><span>Recharts</span></div>
+          <div class="plinks"><a class="no-ar" href="https://fort-alimentos-local-att.vercel.app" target="_blank" rel="noopener">Ver site</a><a href="https://github.com/thesukinho291/fort-alimentos-local-att" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+      <article class="prow" data-c="web">
+        <div><h3>Site Toninho Corredor</h3><span class="k">Cliente da PachBann</span></div>
+        <p>Site institucional de um vereador de Sorocaba com trajetória, jornal, ações sociais, contato e agendamento de atendimento.</p>
+        <div>
+          <div class="tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Tailwind</span><span>Supabase</span></div>
+          <div class="plinks"><a class="no-ar" href="https://toninhocorredor.vercel.app" target="_blank" rel="noopener">Ver site</a><a href="https://github.com/thesukinho291/Sitetoninho" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+      <article class="prow" data-c="dados">
+        <div><h3>LeadRanker</h3><span class="k">Projeto pessoal</span></div>
+        <p>App desktop que busca empresas por cidade e nicho no OpenStreetMap, analisa o site de cada uma, dá uma nota de prioridade, gera a mensagem de abordagem para o WhatsApp e exporta tudo para Excel.</p>
+        <div>
+          <div class="tags"><span>Python</span><span>CustomTkinter</span><span>OpenStreetMap</span><span>BeautifulSoup</span><span>Excel</span></div>
+          <div class="plinks"><a href="https://github.com/thesukinho291/LeadRanker" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+      <article class="prow" data-c="visao">
+        <div><h3>MouthClick</h3><span class="k">Acessibilidade</span></div>
+        <p>Controle do mouse pela webcam: a ponta do nariz move o cursor e um gesto com a língua clica. Tem calibração e ajuste de sensibilidade, e roda todo no computador, sem enviar imagens.</p>
+        <div>
+          <div class="tags"><span>Python</span><span>MediaPipe</span><span>OpenCV</span><span>PyAutoGUI</span></div>
+          <div class="plinks"><a href="https://github.com/thesukinho291/MouthClick" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+      <article class="prow" data-c="web">
+        <div><h3>Site da PachBann</h3><span class="k">Minha agência</span></div>
+        <p>Site institucional com serviços, portfólio, equipe e contato, com vídeos feitos em código, área com login e banco de dados.</p>
+        <div>
+          <div class="tags"><span>React</span><span>Vite</span><span>Remotion</span><span>Neon</span><span>JWT</span></div>
+          <div class="plinks"><a class="no-ar" href="https://pachbann.com.br" target="_blank" rel="noopener">Ver site</a><a href="https://github.com/thesukinho291/PachBann" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+      <article class="prow" data-c="dados">
+        <div><h3>Leitor de OS com IA</h3><span class="k">Automação na URBES</span></div>
+        <p>Lê PDFs escaneados de ordens de serviço com OCR via API Gemini e preenche a planilha de controle sozinho, sem digitação manual.</p>
+        <div>
+          <div class="tags"><span>Python</span><span>Gemini API</span><span>OCR</span><span>Excel</span></div>
+        </div>
+      </article>
+      <article class="prow" data-c="dados">
+        <div><h3>Dashboard de controle de frota</h3><span class="k">Dados na URBES</span></div>
+        <p>Painel interativo em Excel com gráficos da operação diária, ligado à base de controle mensal.</p>
+        <div>
+          <div class="tags"><span>Excel</span><span>Dashboards</span><span>Fórmulas</span></div>
+        </div>
+      </article>
+      <article class="prow" data-c="infra">
+        <div><h3>Sistemas Distribuídos</h3><span class="k">Laboratórios da faculdade</span></div>
+        <p>Cluster com Docker Swarm no Zorin OS, sincronização de tempo com NTP, máquinas virtuais no VirtualBox e análise de tráfego no Wireshark.</p>
+        <div>
+          <div class="tags"><span>Docker Swarm</span><span>Linux</span><span>VirtualBox</span><span>Wireshark</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Formação ============ -->
+<section class="formacao" id="formacao">
+  <div class="wrap form-grid">
+    <div>
+      <h2>Formação</h2>
+      <article class="degree">
+        <img src="assets/img/foto2.jpg" alt="Mário de beca e capelo em cerimônia de formatura" width="741" height="900" loading="lazy">
+        <div>
+          <h3>Análise e Desenvolvimento de Sistemas</h3>
+          <p>Anhanguera, tecnólogo EAD, no 4º semestre. Começou em fev. 2025, com conclusão prevista para <b>ago. 2027</b>.</p>
+        </div>
+      </article>
+    </div>
+    <div class="form-side">
+      <h3 class="sub">Cursos e certificados</h3>
+      <ul class="cursos" id="cursos">
+        <li>Língua Inglesa I e II<span>Anhanguera, 120 h, 2026</span></li>
+        <li>Comunicação Escrita: Ortografia, Gramática e Texto<span>Fundação Bradesco, 16 h, 2026</span></li>
+        <li>Fundamentos de TI: Hardware e Software<span>Fundação Bradesco, 2024</span></li>
+        <li>Fundamentos de Testes de Software</li>
+        <li>Gestão de Projetos<span>Anhanguera</span></li>
+        <li>Projetos de Sistemas de TI<span>Fundação Bradesco, 2024</span></li>
+        <li>Fundamentos de Lógica de Programação<span>Fundação Bradesco, 2024</span></li>
+        <li>Introdução à Linguagem Python<span>UNOPAR</span></li>
+        <li>Estruturas de Dados em Python<span>Faculdade Pitágoras</span></li>
+        <li>Introdução à Análise de Dados com Python<span>Anhanguera</span></li>
+      </ul>
+      <h3 class="sub" id="habilidades">Habilidades</h3>
+      <div id="skills">
+        <div class="skg"><h4>Suporte e atendimento</h4><div class="chips"><span>Diagnóstico e resolução de problemas</span><span>Atendimento por WhatsApp e e-mail</span><span>Chamados no Trello</span><span>Documentação</span><span>Testes de software</span></div></div>
+        <div class="skg"><h4>Integrações e automação</h4><div class="chips"><span>APIs REST</span><span>Webhooks</span><span>Automação com Python</span><span>APIs de IA (Claude, Gemini)</span><span>OCR</span></div></div>
+        <div class="skg"><h4>IA aplicada</h4><div class="chips"><span>Claude Code</span><span>OpenAI Codex</span><span>ChatGPT</span></div></div>
+        <div class="skg"><h4>Desenvolvimento</h4><div class="chips"><span>HTML e CSS</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Tailwind</span><span>Python</span><span>Java (Android)</span><span>SQL básico</span><span>Supabase</span><span>Git e GitHub</span><span>Vercel</span></div></div>
+        <div class="skg"><h4>Ferramentas e infraestrutura</h4><div class="chips"><span>Excel avançado</span><span>Windows</span><span>Linux</span><span>VirtualBox</span><span>Docker Swarm</span><span>Wireshark</span><span>Noções de redes</span><span>Hardware e software</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Contato ============ -->
+<section class="contato" id="contato">
+  <div class="finish" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="contato-top">
+      <div>
+        <h2>Vamos conversar?</h2>
+        <p class="lead">Busco uma vaga de suporte técnico ou desenvolvimento em empresa de software, e sigo aceitando projetos de site pela PachBann.</p>
+      </div>
+      <!-- A bola de aço cruzando a chegada. O vídeo só carrega perto desta seção; sem ele, fica a imagem do seu modelo. -->
+      <figure class="chegada" aria-hidden="true">
+        <img class="bola-img" src="assets/jojo/bola.webp" alt="" width="384" height="384">
+        <video class="bola-video" muted loop playsinline preload="none" data-src="assets/jojo/steel-ball.webm"></video>
+        <img class="ameaca" src="assets/jojo/menacing.svg" alt="">
+      </figure>
+    </div>
+    <div class="clinks" id="links">
+      <a class="clink" href="https://wa.me/5515997984583" target="_blank" rel="noopener"><small>WhatsApp</small><strong>(15) 99798-4583</strong><span class="go">Abrir conversa</span></a>
+      <a class="clink" href="mailto:dpachelligois@gmail.com"><small>E-mail</small><strong>dpachelligois@gmail.com</strong><span class="go">Enviar e-mail</span></a>
+      <a class="clink" href="https://www.linkedin.com/in/mario-augusto-pachelli-5878982b6" target="_blank" rel="noopener"><small>LinkedIn</small><strong>mario-augusto-pachelli</strong><span class="go">Ver perfil</span></a>
+      <a class="clink" href="https://github.com/thesukinho291" target="_blank" rel="noopener"><small>GitHub</small><strong>thesukinho291</strong><span class="go">Ver repositórios</span></a>
+      <a class="clink" href="https://www.instagram.com/eumaario" target="_blank" rel="noopener"><small>Instagram</small><strong>@eumaario</strong><span class="go">Seguir</span></a>
+      <div class="clink"><small>Discord</small><strong>eomap</strong><button type="button" class="go" data-v="eomap">Copiar usuário</button></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-id">
+      <button class="ball" id="ball" type="button" aria-label="Girar a bola de aço" aria-pressed="false" title="Gire a bola">
+        <span class="giro" aria-hidden="true"></span>
+      </button>
+      <p>© 2026 Mário Augusto Pachelli. Feito em Sorocaba, SP.</p>
+    </div>
+    <a class="tbc" href="#inicio" aria-label="Voltar ao início">To be continued</a>
+    <p class="credit">As referências são homenagem de fã a <i>Steel Ball Run</i>, parte 7 de <i>JoJo's Bizarre Adventure</i>, de Hirohiko Araki. O fundo e as medidas do site seguem a proporção áurea (φ ≈ 1,618), a base do giro de Gyro Zeppeli.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>
