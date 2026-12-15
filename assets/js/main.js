@@ -196,12 +196,12 @@ document.addEventListener('tema', () => {
 /* =========================================================
    Projetos: filtros por área (lidos do data-c de cada projeto)
    ========================================================= */
-const CATS = [['todos', 'Todos'], ['web', 'Sites e sistemas web'], ['dados', 'Dados e automação'], ['visao', 'Visão computacional'], ['infra', 'Sistemas e infra']];
+const CATS = [['todos', 'Todos'], ['web', 'Sites'], ['dados', 'Dados e automação'], ['visao', 'Visão computacional'], ['infra', 'Infraestrutura']];
 const fEl = $('#filters');
 const projs = $$('#proj .prow');
 fEl.innerHTML = CATS.map(([v, l]) => {
   const q = v === 'todos' ? projs.length : projs.filter(p => p.dataset.c === v).length;
-  return q ? `<button type="button" data-c="${v}" aria-pressed="${v === 'todos'}">${esc(l)}<span class="qtd">${q}</span></button>` : '';
+  return q ? `<button type="button" data-c="${v}" aria-pressed="${v === 'todos'}">${esc(l)}</button>` : '';
 }).join('');
 fEl.addEventListener('click', e => {
   const b = e.target.closest('button');
